@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hilton Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class' }
+    </script>
+</head>
+<body class="bg-gradient-to-b from-cyan-50 via-white to-cyan-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 transition-colors duration-500 text-black dark:text-white font-sans">
+
+    <!-- Navbar -->
+    <nav class="flex justify-between items-center p-4 bg-white/50 dark:bg-gray-800 sticky top-0 z-50 backdrop-blur-md rounded-b transition-colors duration-500">
+        <!-- Logo: Hilton.dev only -->
+        <div>
+            <span class="font-bold text-cyan-500 dark:text-cyan-400 text-lg md:text-xl">Hilton.dev</span>
+        </div>
+
+        <div class="flex items-center space-x-4">
+            <!-- Desktop links -->
+            <ul class="hidden md:flex space-x-4">
+                <li><a href="#about" class="hover:text-cyan-400 dark:hover:text-cyan-300">About</a></li>
+                <li><a href="#skills" class="hover:text-cyan-400 dark:hover:text-cyan-300">Skills</a></li>
+                <li><a href="#contact" class="hover:text-cyan-400 dark:hover:text-cyan-300">Contact</a></li>
+            </ul>
+
+            <!-- Theme Toggle -->
+            <button id="theme-toggle" class="bg-cyan-400 text-black dark:text-black px-2 py-1 rounded md:ml-4 flex items-center justify-center">
+                <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m8.66-12.34l-.71.71M4.05 19.95l-.71.71M21 12h1M3 12H2m16.95 7.95l-.71-.71M4.05 4.05l-.71-.71M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+            </button>
+
+            <!-- Mobile menu button -->
+            <button id="menu-btn" class="md:hidden text-2xl">&#9776;</button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <ul id="nav-links" class="fixed top-0 right-0 h-screen w-2/3 bg-white dark:bg-gray-800 p-6 space-y-6 transform translate-x-full transition-transform duration-300 md:hidden z-40">
+        <li><a href="#about" class="text-lg hover:text-cyan-400 dark:hover:text-cyan-300">About</a></li>
+        <li><a href="#skills" class="text-lg hover:text-cyan-400 dark:hover:text-cyan-300">Skills</a></li>
+        <li><a href="#contact" class="text-lg hover:text-cyan-400 dark:hover:text-cyan-300">Contact</a></li>
+    </ul>
+
+    <!-- Profile Section with Aizen Cover Photo -->
+    <div class="relative h-96 bg-cover bg-center" 
+         style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlTyXZEWAIyayKPCoqg1pl6Glb1R8Xyv8PAPRQbduiOQ&s=10');">
+        <div class="absolute inset-0 bg-black/40 dark:bg-black/50"></div>
+
+        <div class="relative flex flex-col items-center justify-center h-full text-center text-white">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMa73zAtZ6hgJJ6os8_yxlgpvGFijAjgrGeDVnioQvcQ&s=10" 
+                 class="w-32 h-32 rounded-full border-4 border-cyan-500 dark:border-cyan-400 mb-4" />
+            <h1 class="text-3xl md:text-5xl font-semibold border-r-4 border-cyan-500 inline-block overflow-hidden whitespace-nowrap animate-[type_3s_steps(14)_infinite_alternate]">
+                Hilton Castillo
+            </h1>
+            <h2 class="text-xl md:text-2xl mt-2 font-bold">Student</h2>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="bg-white/80 dark:bg-gray-800 p-6 m-6 rounded text-center transition-colors duration-500">
+        <h2 class="text-2xl font-bold mb-4">About Me</h2>
+        <p>Second year BS Computer Science student <br> 21 years old, from San Luis, Agusan del Sur</p>
+    </section>
+
+    <!-- Skills Section with icons and animated bars -->
+    <section id="skills" class="bg-white/80 dark:bg-gray-800 p-6 m-6 rounded transition-colors duration-500">
+        <h2 class="text-2xl font-bold mb-4 text-center">Skills</h2>
+        <div class="max-w-xl mx-auto space-y-6">
+            <!-- HTML -->
+            <div class="flex items-center space-x-4">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML" class="w-10 h-10 transition-transform duration-300 hover:scale-125">
+                <div class="w-full bg-gray-300 dark:bg-gray-700 rounded-full h-5 relative overflow-hidden">
+                    <div class="bg-cyan-500 dark:bg-cyan-400 h-5 w-0 transition-all duration-1000 rounded-full" data-percent="30%"></div>
+                    <span class="absolute right-2 top-0 text-xs text-white">0%</span>
+                </div>
+            </div>
+
+            <!-- CSS -->
+            <div class="flex items-center space-x-4">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" class="w-10 h-10 transition-transform duration-300 hover:scale-125">
+                <div class="w-full bg-gray-300 dark:bg-gray-700 rounded-full h-5 relative overflow-hidden">
+                    <div class="bg-cyan-500 dark:bg-cyan-400 h-5 w-0 transition-all duration-1200 rounded-full" data-percent="20%"></div>
+                    <span class="absolute right-2 top-0 text-xs text-white">0%</span>
+                </div>
+            </div>
+
+            <!-- Python -->
+            <div class="flex items-center space-x-4">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" class="w-10 h-10 transition-transform duration-300 hover:scale-125">
+                <div class="w-full bg-gray-300 dark:bg-gray-700 rounded-full h-5 relative overflow-hidden">
+                    <div class="bg-cyan-500 dark:bg-cyan-400 h-5 w-0 transition-all duration-1400 rounded-full" data-percent="5%"></div>
+                    <span class="absolute right-2 top-0 text-xs text-white">0%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="bg-white/80 dark:bg-gray-800 p-6 m-6 rounded text-center transition-colors duration-500">
+        <h2 class="text-2xl font-bold mb-4">Contact Me</h2>
+        <p><b>Message me:</b> <a href="mailto:hltncstll@gmail.com" class="text-cyan-500 dark:text-cyan-400 hover:underline">click here</a></p>
+    </section>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const navLinks = document.getElementById('nav-links');
+        let menuOpen = false;
+
+        menuBtn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            if(menuOpen){
+                navLinks.classList.remove('translate-x-full');
+                navLinks.classList.add('translate-x-0');
+            } else {
+                navLinks.classList.remove('translate-x-0');
+                navLinks.classList.add('translate-x-full');
+            }
+        });
+
+        document.querySelectorAll('#nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('translate-x-0');
+                navLinks.classList.add('translate-x-full');
+                menuOpen = false;
+            });
+        });
+
+        // Skill bars animation on scroll
+        const skillBars = document.querySelectorAll('#skills .bg-cyan-500');
+        const skillSpans = document.querySelectorAll('#skills span');
+        window.addEventListener('scroll', () => {
+            const skillsSection = document.getElementById('skills');
+            const rect = skillsSection.getBoundingClientRect();
+            if(rect.top < window.innerHeight - 50) {
+                skillBars.forEach((bar, i) => {
+                    const percent = bar.getAttribute('data-percent');
+                    bar.style.width = percent;
+                    skillSpans[i].textContent = percent;
+                });
+            } else {
+                skillBars.forEach((bar, i) => {
+                    bar.style.width = '0%';
+                    skillSpans[i].textContent = '0%';
+                });
+            }
+        });
+
+        // Dark/Light theme toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+
+            if(document.documentElement.classList.contains('dark')){
+                themeIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m8.66-12.34l-.71.71M4.05 19.95l-.71.71M21 12h1M3 12H2m16.95 7.95l-.71-.71M4.05 4.05l-.71-.71M16 12a4 4 0 11-8 0 4 4 0 018 0z" />`;
+            } else {
+                themeIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />`;
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e){
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+    <style>
+        @keyframes type {
+            0% { width: 0; }
+            100% { width: 260px; }
+        }
+        .animate-[type_3s_steps(14)_infinite_alternate] {
+            animation: type 3s steps(14) infinite alternate;
+        }
+    </style>
+
+</body>
+</html>
